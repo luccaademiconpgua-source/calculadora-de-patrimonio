@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  © 2026 A&R Assessoria Estratégica Ltda. (ARVIA Capital) · CNPJ 63.972.524/0001-64
+  © 2026 A&R Assessoria Estratégica Ltda. (ARVI Capital) · CNPJ 63.972.524/0001-64
   Todos os direitos reservados. Código-fonte, textos, layout e lógica deste sistema são de propriedade exclusiva
   da A&R Assessoria Estratégica Ltda. É proibido copiar, reproduzir, distribuir, modificar ou criar obras derivadas,
   no todo ou em parte, sem autorização prévia e por escrito. Lei nº 9.609/1998 e Lei nº 9.610/1998.
@@ -8,7 +8,7 @@
 -->
 <html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="icon" href="https://luccaademiconpgua-source.github.io/landingpage/assets/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="https://luccaademiconpgua-source.github.io/landingpage/assets/favicon.svg?v=2"><link rel="icon" type="image/png" sizes="32x32" href="https://luccaademiconpgua-source.github.io/landingpage/assets/favicon-32.png?v=2"><link rel="apple-touch-icon" href="https://luccaademiconpgua-source.github.io/landingpage/assets/favicon-180.png?v=2">
 </head><body>
-<title>Calculadora Patrimonial ARVIA</title>
+<title>Calculadora Patrimonial ARVI Capital</title>
 <script>
 // Modo incorporado: quando a calculadora roda dentro do site (iframe), esconde topo, chamada e rodapé próprios
 try{ if(/[?&]embed=1/.test(location.search) || window.self!==window.top) document.documentElement.classList.add('embed'); }catch(e){ document.documentElement.classList.add('embed'); }
@@ -191,6 +191,80 @@ details.more summary:focus-visible{outline:2px solid var(--gold);outline-offset:
 .mbar button{font:600 12px var(--body);color:#25070D;background:var(--gold-hi);border:0;border-radius:999px;padding:9px 14px;cursor:pointer;white-space:nowrap}
 @media (max-width:920px){.mbar{display:block}}
 
+/* ---- Controles por opção e valores em reais ---- */
+.controls{grid-template-columns:minmax(0,1fr)}
+.ctl-head{flex-wrap:wrap;gap:6px 10px}
+.tabs{margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.opts button{font:600 13px var(--body);color:var(--muted);background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:9px 4px;cursor:pointer;min-width:0;line-height:1.25;font-variant-numeric:tabular-nums;transition:color .2s,border-color .2s}
+.opts button:hover{border-color:var(--gold);color:var(--ink)}
+.opts button[aria-pressed="true"]{color:#25070D;background:linear-gradient(135deg,var(--gold-hi),var(--gold));border-color:transparent}
+.opts button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
+.opt-note:empty{display:none}
+.money{display:flex;align-items:baseline;gap:8px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:10px;padding:10px 14px;transition:border-color .2s}
+.money:focus-within{border-color:var(--gold)}
+.money span{font-size:13px;color:var(--dim);font-weight:600}
+.money input{flex:1;min-width:0;border:0;background:transparent;color:var(--gold-hi);font:700 20px var(--body);font-variant-numeric:tabular-nums;outline:none;padding:0}
+.money input::placeholder{color:var(--dim);font-weight:500}
+.opt-note{font-size:12px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.opt-note b{color:var(--gold-hi);font-weight:600}
+.tag{font-size:11.5px;color:var(--gold-hi);font-weight:600}
+@media (max-width:920px){.mbar{transition:transform .3s ease}.mbar.off{transform:translateY(110%)}}
+/* Logo em texto (ARVI Capital) */
+.logo-mark{display:block;height:40px;width:auto}
+.logo-txt b{display:block;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:.06em;line-height:1;font-variation-settings:'wdth' 112}
+.logo-txt small{display:block;font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold-hi);margin-top:4px;font-weight:600}
+/* ---- Celular primeiro ---- */
+.val input{font-size:16px}
+.bar .t b{white-space:nowrap}
+.bar .t span{min-width:0}
+@media (max-width:640px){
+  body{font-size:14px}
+  .wrap{padding-inline:16px}
+  .top{padding-block:14px 6px;flex-wrap:nowrap}
+  .logo-mark{height:30px}
+  .logo{gap:10px}
+  .logo-txt b{font-size:20px}
+  .logo-txt small{font-size:8.5px}
+  .top-cta{font-size:10.5px;line-height:1.3}
+  .top-cta strong{font-size:11px}
+  .hero{padding-block:14px 4px}
+  .hero h1{font-size:34px;margin:8px 0 10px}
+  .hero p{font-size:13.5px}
+  .tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:16px;margin-bottom:0;background:rgba(26,5,9,.94);backdrop-filter:blur(10px)}
+  .tabs button{padding:11px 4px;font-size:12px;white-space:normal;line-height:1.2}
+  .stage{scroll-margin-top:70px}
+  .app{gap:14px;padding-top:12px}
+  .controls{gap:12px}
+  .card{padding:16px 16px 4px;border-radius:16px}
+  .ctl{padding:10px 0 12px}
+  .ctl-head{margin-bottom:8px}
+  .ctl-head label{font-size:14px}
+  .opts button{min-height:44px;font-size:13.5px;border-radius:10px}
+  .money{padding:10px 12px}
+  input[type=range]{height:32px}
+  input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}
+  .opt-note,.tip{font-size:12.5px}
+  .hero-res{padding:20px 18px 18px;border-radius:18px}
+  .res-label{font-size:10.5px;letter-spacing:.16em}
+  .res-big{font-size:42px;margin:8px 0}
+  .res-text{font-size:14px}
+  .kpis{gap:8px}
+  .kpi{padding:11px 12px;border-radius:12px}
+  .kpi .v{font-size:15px}
+  .chart-card,.compare{padding:14px 14px 10px;border-radius:16px}
+  .chart-head h3{font-size:17px}
+  .legend{gap:6px 12px;font-size:11px}
+  .bar .t{font-size:12.5px;align-items:flex-end}
+  details.more{padding:2px 14px;border-radius:16px}
+  .row{font-size:12.5px;gap:10px}
+  .cta .wrap{padding-block:30px;gap:18px}
+  .contact{padding:18px}
+  .contact a{padding:15px}
+  .mbar{padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .mbar button{padding:11px 16px;font-size:12.5px}
+}
+html.embed .tabs{margin-top:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 h1,h2,h3,.res-big{font-variation-settings:'wdth' 106}
 html.embed .top,html.embed .hero,html.embed .cta,html.embed .lgl-foot,html.embed .mbar{display:none!important}
@@ -202,22 +276,23 @@ html.embed .disclaimer{padding-bottom:18px}
 
 <div class="wrap">
   <header class="top">
-    <div class="logo"><svg class="logo-arvia" viewBox="6 2 316 120" role="img" aria-label="ARVIA Capital"><path d="M14 92 L44 22 L74 92" fill="none" stroke="#F5F1E8" stroke-width="12"/><circle cx="44" cy="12" r="7" fill="#E1C16A"/><path d="M89.72506933021545 92.0V42.513964704513555H124.44225543022156Q129.9060518875122 42.513964704513555 133.50952405643463 44.65561153697968Q137.11299622535705 46.79725836944581 138.92057016563416 50.37696714496613Q140.72814410591124 53.956675920486454 140.72814410591124 58.30567090034485Q140.72814410591124 63.052220428466796 138.51473953056336 66.82933761596681Q136.30133495521545 70.6064548034668 132.08207295799255 72.75599037742614L142.1140616569519 92.0H126.7026361541748L118.47112429618835 75.0373663520813H103.48121330451966V92.0ZM103.48121330451966 64.86141727256775H120.85557964897156Q123.5067156715393 64.86141727256775 125.09367040157318 63.18602253246308Q126.68062513160706 61.510627792358406 126.68062513160706 58.686382394790655Q126.68062513160706 56.84303920173645 125.97013712882996 55.53710372447968Q125.25964912605286 54.231168247222904 123.96219620990753 53.52621895885468Q122.6647432937622 52.82126967048645 120.85557964897156 52.82126967048645H103.48121330451966Z M175.9920435256958 92.0 155.28709221076966 42.513964704513555H170.3275675201416L180.23745605659485 68.60215235900878Q180.70801925277712 69.71376354408264 181.3147502784729 71.42959529304504Q181.9214813041687 73.14542704200744 182.5617376508713 74.9135613861084Q183.20199399757385 76.68169573020936 183.6548339805603 78.07584109687805H184.16077203750612Q184.594830909729 76.8116057472229 185.1896967010498 75.10842641162873Q185.7845624923706 73.40524707603456 186.41874671268465 71.67839767932892Q187.05293093299866 69.95154828262329 187.56105635070801 68.63502345275879L197.5275387763977 42.513964704513555H211.91338490104675L191.22878138160706 92.0Z M228.59706933021548 92.0V42.513964704513555H242.35321330451967V92.0Z M258.8898544864655 92.0 280.2427092590332 42.513964704513555H296.09763406562803L317.4675824489593 92.0H302.6841651763916L299.35836857986453 83.72311034965514H276.33648618507385L273.0294706993103 92.0ZM280.3285551052094 73.55705231285096H295.3695538444519L291.3549254951477 63.31015721702576Q291.0699291229248 62.571246364593506 290.630383644104 61.36762199497223Q290.1908381652832 60.16399762535096 289.7239647703171 58.78688546180726Q289.25709137535097 57.40977329826355 288.8311635017395 56.128953125Q288.405235628128 54.84813295173645 288.1286933555603 54.02814661979676H287.6227552986145Q287.184118440628 55.37110769653321 286.57487213802335 57.10693986701966Q285.9656258354187 58.84277203750611 285.3799204788208 60.507508992195135Q284.7942151222229 62.17224594688416 284.34318345451356 63.32593470001221Z" fill="#F5F1E8"/><path d="M96.0475732421875 118.252Q93.78778662109374 118.252 92.20045886230469 117.46130334472656Q90.61313110351563 116.67060668945312 89.77906555175781 115.0175411376953Q88.945 113.3644755859375 88.945 110.79243444824219Q88.945 107.01426220703125 90.80441387939453 105.1735655517578Q92.66382775878907 103.33286889648437 96.0475732421875 103.33286889648437Q97.90105651855468 103.33286889648437 99.36694982910157 103.96241387939453Q100.83284313964845 104.5919588623047 101.68562591552734 105.85470050048829Q102.53840869140625 107.11744213867188 102.53840869140625 109.03483544921875H99.38929565429687Q99.38929565429687 108.03049096679688 98.97203729248048 107.33110150146484Q98.55477893066407 106.63171203613281 97.80928277587891 106.26284313964844Q97.06378662109375 105.89397424316407 96.07587658691406 105.89397424316407Q94.74375317382813 105.89397424316407 93.87408477783202 106.42079815673829Q93.00441638183594 106.9476220703125 92.59172357177735 107.96657324218751Q92.17903076171875 108.9855244140625 92.17903076171875 110.46555786132812V111.11931103515624Q92.17903076171875 112.61577893066406 92.59400634765625 113.63473010253907Q93.00898193359374 114.65368127441407 93.86815032958984 115.17228796386719Q94.72731872558595 115.69089465332031 96.06674548339844 115.69089465332031Q97.12222106933594 115.69089465332031 97.8932827758789 115.33480853271485Q98.66434448242188 114.97872241210938 99.0838856201172 114.28161572265626Q99.5034267578125 113.58450903320312 99.5034267578125 112.58473010253905H102.53840869140625Q102.53840869140625 114.49299230957031 101.70297424316406 115.7511683959961Q100.86753979492188 117.00934448242188 99.4039292602539 117.63067224121093Q97.94031872558594 118.252 96.0475732421875 118.252Z M126.13832775878906 118.0 131.67227893066405 103.58486889648438H135.5408752441406L141.0912608642578 118.0H137.70566455078125L136.66936889648437 115.1577120361328H130.40865417480467L129.37235852050782 118.0ZM131.29248193359373 112.64682775878906H135.77367224121093L134.4890321044922 109.08780969238282Q134.4050321044922 108.86867858886718 134.29181488037108 108.53633026123046Q134.17859765625 108.20398193359375 134.0571632080078 107.81319915771485Q133.93572875976562 107.42241638183594 133.81429431152344 107.02569915771485Q133.69285986328126 106.62898193359375 133.59242541503906 106.31854748535156H133.4737287597656Q133.35685986328124 106.72941638183593 133.18749096679687 107.26171972656249Q133.0181220703125 107.79402307128906 132.85468762207032 108.28387139892578Q132.69125317382813 108.7737197265625 132.5771220703125 109.08780969238282Z M165.41886889648435 118.0V103.58486889648438H172.92593310546874Q174.4717120361328 103.58486889648438 175.5112120361328 104.16328277587891Q176.5507120361328 104.74169665527344 177.08940869140625 105.78439331054688Q177.6281053466797 106.8270899658203 177.6281053466797 108.25965551757812Q177.6281053466797 109.68491772460938 177.07069146728514 110.7463316040039Q176.51327758789063 111.80774548339843 175.44090869140626 112.39209381103515Q174.36853979492187 112.97644213867187 172.81089196777344 112.97644213867187H168.5643341064453V118.0ZM168.5643341064453 110.41716455078125H172.40730334472656Q173.38882006835937 110.41716455078125 173.92066455078123 109.85016839599609Q174.4525090332031 109.28317224121093 174.4525090332031 108.26878662109375Q174.4525090332031 107.58400769042969 174.22105401611327 107.11881488037109Q173.98959899902343 106.6536220703125 173.54084063720703 106.40344982910156Q173.09208227539062 106.15327758789063 172.40730334472656 106.15327758789063H168.5643341064453Z M202.33736889648435 118.0V103.58486889648438H205.4828341064453V118.0Z M234.83582775878907 118.0V106.22906420898437H230.20486889648436V103.58486889648438H242.62412072753907V106.22906420898437H237.98129296874998V118.0Z M265.89532775878905 118.0 271.42927893066405 103.58486889648438H275.2978752441406L280.8482608642578 118.0H277.46266455078126L276.42636889648435 115.1577120361328H270.1656541748047L269.1293585205078 118.0ZM271.0494819335937 112.64682775878906H275.53067224121094L274.2460321044922 109.08780969238282Q274.1620321044922 108.86867858886718 274.0488148803711 108.53633026123046Q273.93559765624997 108.20398193359375 273.8141632080078 107.81319915771485Q273.6927287597656 107.42241638183594 273.5712943115234 107.02569915771485Q273.44985986328123 106.62898193359375 273.34942541503904 106.31854748535156H273.2307287597656Q273.1138598632812 106.72941638183593 272.9444909667968 107.26171972656249Q272.7751220703125 107.79402307128906 272.6116876220703 108.28387139892578Q272.4482531738281 108.7737197265625 272.3341220703125 109.08780969238282Z M305.17586889648436 118.0V103.58486889648438H308.3213341064453V115.33937023925782H315.58642407226563V118.0Z" fill="#E1C16A"/></svg></div>
+    <div class="logo"><svg class="logo-mark" viewBox="6 2 76 96" aria-hidden="true"><path d="M14 92 L44 22 L74 92" fill="none" stroke="#F5F1E8" stroke-width="12"/><circle cx="44" cy="12" r="7" fill="#E1C16A"/></svg><div class="logo-txt" role="img" aria-label="ARVI Capital"><b>ARVI</b><small>Capital</small></div></div>
     <div class="top-cta">Lucca Antunes<strong>Parceiro autorizado Ademicon</strong></div>
   </header>
 
   <section class="hero" aria-label="Apresentação">
     <div class="eyebrow">Calculadora patrimonial</div>
     <h1>Seu consórcio também pode ser <em>investimento</em></h1>
-    <p>Arraste os controles e veja na hora quanto a carta rende vendida com ágio, usada para comprar um imóvel que se paga com o aluguel ou com o crédito aplicado no CDI até o fim do plano.</p>
-    <p class="hero-ex">Os valores iniciais são um exemplo ilustrativo, não uma oferta. Ajuste os controles para o seu caso.</p>
+    <p>Escolha as opções e veja na hora quanto a carta rende vendida com ágio, usada para comprar um imóvel que se paga com o aluguel ou com o crédito aplicado no CDI até o fim do plano.</p>
+    <p class="hero-ex">Os valores iniciais são um exemplo ilustrativo, não uma oferta. Ajuste as opções para o seu caso.</p>
+
+  </section>
     <div class="tabs" role="tablist" aria-label="Cenário">
       <span class="pill-bg" id="pillbg"></span>
       <button role="tab" id="tab-venda" aria-selected="true" data-s="venda">Vender a carta</button>
       <button role="tab" id="tab-imovel" aria-selected="false" data-s="imovel">Imóvel de renda</button>
       <button role="tab" id="tab-cdi" aria-selected="false" data-s="cdi">Crédito no CDI</button>
     </div>
-  </section>
 
   <main class="app">
     <div class="controls" id="controls">
@@ -289,7 +364,7 @@ html.embed .disclaimer{padding-bottom:18px}
     </div>
     <div class="contact">
       <div class="who">Lucca Antunes</div>
-      <div class="role">Consultor ARVIA Capital · Parceiro autorizado Ademicon</div>
+      <div class="role">Consultor ARVI Capital · Parceiro autorizado Ademicon</div>
       <div class="phone">(41) 98840-2942</div>
       <a href="https://wa.me/5541988402942?text=Ol%C3%A1%20Lucca%2C%20vi%20a%20calculadora%20e%20quero%20simular%20um%20grupo%20real." target="_blank" rel="noopener">Quero minha simulação no WhatsApp</a>
     </div>
@@ -301,43 +376,42 @@ html.embed .disclaimer{padding-bottom:18px}
 </aside>
 <!-- Rodapé legal -->
 <footer class="lgl-foot" style="max-width:1180px;margin:0 auto;padding:0 max(18px, env(safe-area-inset-left, 0px)) calc(110px + env(safe-area-inset-bottom,0px));font:12px/1.6 'Archivo',system-ui,sans-serif;color:inherit;opacity:.82;text-align:center">
-  <p style="margin:0 0 6px"><strong>ARVIA Capital</strong> · A&amp;R Assessoria Estratégica Ltda. · CNPJ 63.972.524/0001-64 · Parceiro autorizado Ademicon · lucca.ribeiro@autorizadoademicon.com.br · WhatsApp (41) 98840-2942</p>
+  <p style="margin:0 0 6px"><strong>ARVI Capital</strong> · A&amp;R Assessoria Estratégica Ltda. · CNPJ 63.972.524/0001-64 · Parceiro autorizado Ademicon · lucca.ribeiro@autorizadoademicon.com.br · WhatsApp (41) 98840-2942</p>
   <nav aria-label="Documentos legais" style="display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap">
     <a href="privacidade.html" style="color:inherit">Política de Privacidade</a>
     <a href="termos.html" style="color:inherit">Termos de Uso</a>
     <a href="cookies.html" style="color:inherit">Política de Cookies</a>
     <a href="contato.html" style="color:inherit">Contato</a>
   </nav>
-  <p class="lgl-copy" style="margin:8px 0 0">© 2026 A&amp;R Assessoria Estratégica Ltda. (ARVIA Capital). Todos os direitos reservados. Proibida a cópia ou reprodução, total ou parcial, sem autorização.</p>
+  <p class="lgl-copy" style="margin:8px 0 0">© 2026 A&amp;R Assessoria Estratégica Ltda. (ARVI Capital). Todos os direitos reservados. Proibida a cópia ou reprodução, total ou parcial, sem autorização.</p>
 </footer>
 
 
 <div class="mbar" id="mbar"><div class="in">
   <div><div class="k" id="mb-k">Lucro na venda</div><div class="v" id="mb-v">R$ 0</div></div>
-  <button type="button" id="mb-go">Ver detalhes</button>
+  <button type="button" id="mb-go">Ver resultado</button>
 </div></div>
 
 <script>
 (function(){
   // ---- Definição dos controles ----
   const F = {
-    credito:{g:"carta",l:"Crédito",pre:"R$",min:50000,max:2000000,step:10000,ex:500000,w:"9ch",tip:"Valor da carta de crédito contratada."},
-    taxa:{g:"carta",l:"Taxa adm. total",suf:"%",min:10,max:35,step:0.1,ex:23,tip:"Taxa de administração total do grupo, somando fundo de reserva e seguro se houver."},
+    credito:{g:"carta",l:"Crédito",money:true,ex:500000,tip:"Valor da carta de crédito contratada. Digite só os números; a vírgula separa os centavos."},
+    taxa:{g:"carta",l:"Taxa de administração",opts:[16,24.2],lab:["16%","24,2%"],ex:24.2,tip:"Taxa de administração total do grupo. Escolha a do grupo que você vai simular."},
     prazo:{g:"carta",l:"Prazo",suf:"meses",min:60,max:240,step:1,ex:220,w:"4ch",tip:"Quantidade de meses do plano."},
-    indice:{g:"carta",l:"Correção anual",suf:"% a.a.",min:0,max:12,step:0.1,ex:5,w:"4ch",tip:"Reajuste anual da carta e das parcelas (INCC para imóvel, IPCA para veículo). Use 0 para ver sem correção."},
-    reduzida:{g:"carta",l:"Parcela reduzida",suf:"%",min:0,max:50,step:5,ex:50,w:"3ch",tip:"Redução sobre o fundo comum até a contemplação. A diferença é diluída nas parcelas depois. Use 0 para parcela cheia."},
-    embutido:{g:"contemp",l:"Lance embutido",suf:"% do total",min:0,max:40,step:1,ex:20,w:"3ch",tip:"Percentual sobre crédito + taxas, como na Ademicon. Sai do próprio crédito. O limite depende do grupo."},
-    proprio:{g:"contemp",l:"Lance com recursos próprios",suf:"% do total",min:0,max:60,step:1,ex:0,w:"3ch",tip:"Lance pago do bolso, também sobre o valor total do plano. Não reduz o crédito."},
+    indice:{g:"carta",l:"Correção anual",opts:[3,5,6.5,8,15],lab:["3%","5%","6,5%","8%","15%"],ex:6.5,tip:"Reajuste anual do crédito e do saldo devedor (INCC para imóvel, IPCA para veículo). O primeiro reajuste vem depois de 12 meses, na 13ª parcela, e se repete a cada 12 meses. O simulador Ademicon usa 6,5% a.a."},
+    parcela:{g:"carta",l:"Parcela até a contemplação",opts:[100,85,70,55,50],ex:50,tip:"Quanto do fundo comum entra na parcela até a contemplação, como no simulador Ademicon. 100% é a parcela cheia. A menor opção depende do grupo: 50% na maioria e 55% em parte dos grupos de créditos maiores. O que deixou de ser pago é diluído nas parcelas depois da contemplação."},
+    embutido:{g:"contemp",l:"Lance fixo embutido",opts:[0,20],lab:["Sem lance","20%"],ex:20,tip:"Lance fixo de 20% sobre o crédito atualizado + taxa, como na Ademicon. Sai do próprio crédito, não do bolso, e abate o saldo devedor."},
+    proprioV:{g:"contemp",l:"Lance com recursos próprios",money:true,ex:0,tip:"Valor que o cliente oferta do bolso na contemplação. Não reduz o crédito liberado e abate o saldo devedor. Abaixo aparece quanto isso representa do plano e o lance total."},
+    abate:{g:"contemp",l:"O lance abate",opts:["parcela","prazo"],lab:["Reduzir parcela","Reduzir prazo"],ex:"parcela",tip:"Todo lance (embutido ou próprio) abate o saldo devedor. Você escolhe o efeito: parcelas menores no prazo original, ou parcelas parecidas com as de antes e o plano terminando mais cedo."},
     mes:{g:"contemp",l:"Mês da contemplação",suf:"º mês",min:1,max:239,step:1,ex:37,w:"4ch",tip:"Mês estimado da contemplação. Depende do grupo e não há garantia."},
     agio:{g:"venda",l:"Ágio na venda da carta",suf:"%",min:0,max:60,step:1,ex:35,w:"3ch",tip:"Quanto o comprador paga pela carta, em % do crédito liberado."},
     rend:{g:"venda",l:"Aplicação para comparar",suf:"% a.a.",min:0,max:20,step:0.5,ex:12,w:"4ch",tip:"Rentabilidade anual bruta de uma aplicação que recebe o mesmo dinheiro, nas mesmas datas."},
-    imovelV:{g:"imovel",l:"Valor do imóvel",pre:"R$",min:50000,max:3000000,step:5000,ex:450000,w:"9ch",tip:"Se for maior que o crédito liberado, a diferença entra como dinheiro do bolso."},
+    imovelV:{g:"imovel",l:"Valor do imóvel",money:true,ex:450000,tip:"Valor de compra do imóvel. Se for maior que o crédito liberado, a diferença entra como dinheiro do bolso."},
     valoriz:{g:"imovel",l:"Valorização",suf:"% a.a.",min:0,max:15,step:0.1,ex:6,w:"4ch",tip:"Valorização média anual estimada do imóvel até o fim do plano."},
     aluguel:{g:"imovel",l:"Aluguel mensal",suf:"% a.m.",min:0,max:1.5,step:0.05,ex:0.5,w:"4ch",tip:"Aluguel como % do valor do imóvel. 0,5% a.m. é referência comum para residencial."},
     reajuste:{g:"imovel",l:"Reajuste do aluguel",suf:"% a.a.",min:0,max:12,step:0.1,ex:4,w:"4ch",tip:"Reajuste anual do aluguel (IGP-M ou IPCA, conforme contrato)."},
-    imposto:{g:"imovel",l:"Imposto sobre aluguel",suf:"%",min:0,max:27.5,step:0.5,ex:15,w:"4ch",tip:"Alíquota efetiva. Pessoa física pode chegar a 27,5% no carnê-leão."},
-    cdi:{g:"cdi",l:"CDI médio no período",suf:"% a.a.",min:5,max:16,step:0.05,ex:13.65,w:"5ch",tip:"Taxa anual média do CDI enquanto o crédito fica aplicado. O crédito rende 100% dessa taxa, com juros compostos mensais. Em set/2026 o CDI estava perto de 13,65% a.a."},
-    ir:{g:"cdi",l:"IR sobre o rendimento",suf:"%",min:0,max:22.5,step:2.5,ex:15,w:"4ch",tip:"Imposto de renda sobre o ganho. Aplicações acima de 2 anos pagam 15%. Use 0 para ver o valor bruto."}
+    cdi:{g:"cdi",l:"CDI médio no período",suf:"% a.a.",min:5,max:16,step:0.05,ex:13.65,w:"5ch",tip:"Taxa anual média do CDI enquanto o crédito fica aplicado. O crédito rende 100% dessa taxa, com juros compostos mensais. Em set/2026 o CDI estava perto de 13,65% a.a."}
   };
   const keys=Object.keys(F);
   const $=id=>document.getElementById(id);
@@ -346,13 +420,43 @@ html.embed .disclaimer{padding-bottom:18px}
   const pct=(v,d=2)=>(v*100).toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d})+"%";
   const short=v=>{const a=Math.abs(v);if(a>=1e6)return "R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi";if(a>=1e3)return "R$ "+Math.round(v/1e3)+" mil";return "R$ "+Math.round(v);};
 
-  let saved=null; try{saved=JSON.parse(localStorage.getItem("arvia-calc2")||"null");}catch(e){}
-  const state={}; keys.forEach(k=>state[k]=(saved&&typeof saved[k]==="number")?saved[k]:F[k].ex);
+  let saved=null; try{saved=JSON.parse(localStorage.getItem("arvia-calc4")||"null");}catch(e){}
+  const state={}; keys.forEach(k=>state[k]=(saved&&typeof saved[k]===typeof F[k].ex)?saved[k]:F[k].ex);
+  keys.forEach(k=>{if(F[k].opts&&F[k].opts.indexOf(state[k])<0)state[k]=F[k].ex;});
+  // valores em reais: digitação com pontos de milhar e vírgula de centavos
+  const fmtMoney=v=>v.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function liveMoney(str){let s=str.replace(/[^\d,]/g,"");const i=s.indexOf(",");let a=i<0?s:s.slice(0,i);const dec=i<0?null:s.slice(i+1).replace(/,/g,"").slice(0,2);
+    a=a.replace(/^0+(?=\d)/,"").slice(0,13);const txt=(a?(+a).toLocaleString("pt-BR"):(dec!==null?"0":""))+(dec!==null?","+dec:"");
+    return {txt,val:(+(a||0))+(dec?+dec/Math.pow(10,dec.length):0)};}
   let scen="venda"; try{ const sv=localStorage.getItem("arvia-scen"); if(sv==="imovel"||sv==="cdi") scen=sv; }catch(e){}
 
   // ---- Monta controles ----
   keys.forEach(k=>{
     const f=F[k], wrap=document.createElement("div"); wrap.className="ctl";
+    if(f.money){
+      wrap.innerHTML=`<div class="ctl-head"><label for="m-${k}">${f.l} <button type="button" class="q" aria-expanded="false" aria-label="O que é ${f.l}">?</button></label></div>
+        <div class="tip" hidden>${f.tip}</div>
+        <div class="money"><span>R$</span><input id="m-${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+        <div class="opt-note" id="note-${k}"></div>`;
+      $("g-"+f.g).appendChild(wrap);
+      const q=wrap.querySelector(".q"), tip=wrap.querySelector(".tip"), inp=wrap.querySelector("input");
+      q.addEventListener("click",e=>{e.preventDefault();tip.hidden=!tip.hidden;q.setAttribute("aria-expanded",String(!tip.hidden));});
+      inp.addEventListener("input",()=>{const r=liveMoney(inp.value);inp.value=r.txt;inp.setSelectionRange(r.txt.length,r.txt.length);state[k]=r.val;update();});
+      inp.addEventListener("blur",()=>sync(k));
+      inp.addEventListener("keydown",e=>{if(e.key==="Enter")inp.blur();});
+      return;
+    }
+    if(f.opts){
+      wrap.innerHTML=`<div class="ctl-head"><label id="l-${k}">${f.l} <button type="button" class="q" aria-expanded="false" aria-label="O que é ${f.l}">?</button></label><span class="tag" id="t-${k}"></span></div>
+        <div class="tip" hidden>${f.tip}</div>
+        <div class="opts" role="group" aria-labelledby="l-${k}" style="grid-template-columns:repeat(${f.cols||f.opts.length},minmax(0,1fr))">${f.opts.map((o,j)=>`<button type="button" data-v="${o}" aria-pressed="false">${f.lab?f.lab[j]:o+"%"}</button>`).join("")}</div>
+        <div class="opt-note" id="note-${k}"></div>`;
+      $("g-"+f.g).appendChild(wrap);
+      const q=wrap.querySelector(".q"), tip=wrap.querySelector(".tip");
+      q.addEventListener("click",e=>{e.preventDefault();tip.hidden=!tip.hidden;q.setAttribute("aria-expanded",String(!tip.hidden));});
+      wrap.querySelectorAll(".opts button").forEach(b=>b.addEventListener("click",()=>{state[k]=typeof F[k].ex==="number"?+b.dataset.v:b.dataset.v;sync(k);update();}));
+      return;
+    }
     wrap.innerHTML=`<div class="ctl-head"><label for="r-${k}">${f.l} <button type="button" class="q" aria-expanded="false" aria-label="O que é ${f.l}">?</button></label>
       <div class="val">${f.pre?`<span>${f.pre}</span>`:""}<input id="n-${k}" type="number" inputmode="decimal" step="${f.step}" style="--w:${f.w||"5ch"}" aria-label="${f.l}">${f.suf?`<span>${f.suf}</span>`:""}</div></div>
       <div class="tip" hidden>${f.tip}</div>
@@ -370,7 +474,14 @@ html.embed .disclaimer{padding-bottom:18px}
 
   function fmtVal(k,v){const f=F[k];if(f.pre)return Math.round(v).toLocaleString("pt-BR");return v;}
   function sync(k,from){
-    const f=F[k], r=$("r-"+k), n=$("n-"+k);
+    const f=F[k];
+    if(f.money){$("m-"+k).value=state[k]>0||k!=="proprioV"?fmtMoney(state[k]):"";return;}
+    if(f.opts){
+      $("g-"+f.g).querySelectorAll(`[aria-labelledby="l-${k}"] button`).forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===String(state[k]))));
+      if(k==="parcela")$("t-"+k).textContent=state[k]===100?"Parcela cheia":"Parcela reduzida";
+      return;
+    }
+    const r=$("r-"+k), n=$("n-"+k);
     if(k==="mes"){r.max=Math.max(2,Math.round(state.prazo)-1);}
     if(from!=="r") r.value=state[k];
     if(from!=="n") n.value=f.pre?Math.round(state[k]):state[k];
@@ -389,7 +500,7 @@ html.embed .disclaimer{padding-bottom:18px}
     const rendCtl=$("r-rend").closest(".ctl"); (s==="imovel"?$("g-imovel"):$("g-venda")).appendChild(rendCtl);
     placePill(); update(true);}
   tabs.forEach(t=>t.addEventListener("click",()=>setScen(t.dataset.s)));
-  window.addEventListener("resize",placePill);
+  let rzT;window.addEventListener("resize",()=>{placePill();clearTimeout(rzT);rzT=setTimeout(()=>update(),150);});
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placePill);
 
   // ---- Matemática ----
@@ -399,43 +510,56 @@ html.embed .disclaimer{padding-bottom:18px}
   function compute(over){
     const p=over?Object.assign({},state,over):state;
     const C=Math.max(0,p.credito),t=p.taxa/100,n=Math.max(2,Math.round(p.prazo)),i=p.indice/100;
-    const r=Math.min(1,Math.max(0,p.reduzida/100)),L=Math.max(0,p.embutido/100),Lp=Math.max(0,p.proprio/100);
+    const k1=13,X=Math.min(1,Math.max(0.5,p.parcela/100));
+    const L=Math.max(0,p.embutido/100),LpV=Math.max(0,p.proprioV||0);
     const m=Math.min(n-1,Math.max(1,Math.round(p.mes))),ag=p.agio/100,ym=Math.pow(1+p.rend/100,1/12)-1;
-    const T=C*(1+t),Pred=(C*(1-r)+C*t)/n,f=k=>Math.pow(1+i,Math.floor((k-1)/12));
-    const pre=[];let aporte=0;for(let k=1;k<=m;k++){const x=Pred*f(k);pre.push(x);aporte+=x;}
-    const fm=f(m),lanceEmb=L*T*fm,lanceProp=Lp*T*fm,liberado=Math.max(0,C*fm-lanceEmb);
-    const posBase=Math.max(0,T-m*Pred-L*T-Lp*T)/(n-m);
-    const pos=[];let somaPos=0;for(let k=m+1;k<=n;k++){const x=posBase*f(k);pos.push(x);somaPos+=x;}
+    const r2=x=>Math.round(x*100)/100, T=C*(1+t);
+    // Regras do simulador Ademicon: saldo inicial = crédito + taxa; reajuste anual sobre crédito (até contemplar) e saldo devedor;
+    // parcela cheia = saldo ÷ meses restantes; parcela reduzida = crédito × (fração do fundo comum + taxa) ÷ prazo,
+    // arredondada para cima em R$ 0,10 a cada R$ 100 mil; lances calculados sobre crédito atualizado + taxa e abatidos do saldo.
+    const fatorRed=Math.ceil((X+t)/n*1e6-1e-7)/1e6;
+    let s=T,cr=C,lanceEmb=0,lanceProp=0,credNom=C,aporte=0,somaPos=0,nEnd=n;const pre=[],pos=[];
+    for(let k=1;k<=nEnd;k++){
+      const adj=i>0&&k>=k1&&(k-k1)%12===0;
+      if(adj&&k<=m)cr=r2(cr*(1+i));
+      const x=(X<1&&k<=m)?r2(cr*fatorRed):r2(Math.max(0,s)/(nEnd+1-k));
+      s=(adj?s*(1+i):s)-x;
+      if(k<=m){pre.push(x);aporte+=x;}else{pos.push(x);somaPos+=x;}
+      if(k===m){credNom=cr;lanceEmb=r2(Math.min(L*cr*(1+t),Math.max(0,s)));lanceProp=r2(Math.min(LpV,Math.max(0,s-lanceEmb)));const sAntes=s;s=Math.max(0,s-lanceEmb-lanceProp);
+        // reduzir prazo: mantém a parcela que existiria sem o lance e encurta o plano
+        if(p.abate==="prazo"&&lanceEmb+lanceProp>0&&sAntes>0){const rem=n-m,pRef=sAntes/rem;nEnd=s<0.01?m:m+Math.max(1,Math.min(rem,Math.ceil(s/pRef-1e-9)));}}
+    }
+    const liberado=Math.max(0,credNom-lanceEmb);
     // Cenário 1
     const aporteTot=aporte+lanceProp,venda=liberado*ag,lucro=venda-aporteTot,lucroPct=aporteTot>0?lucro/aporteTot:0;
     const fl1=[0];pre.forEach(x=>fl1.push(-x));fl1[m]+=venda-lanceProp;const tir=irr(fl1);
     const s1={cum:[0],apl:[0]};let c=0,fv=0;pre.forEach((x,idx)=>{c+=x;fv=fv*(1+ym)+x;if(idx===m-1){c+=lanceProp;fv+=lanceProp;}s1.cum.push(c);s1.apl.push(fv);});
     const aplPct=aporteTot>0?(fv-aporteTot)/aporteTot:0;
     // Cenário 2
-    const V=Math.max(0,p.imovelV),comp=Math.max(0,V-liberado),rest=n-m,al=p.aluguel/100,rj=p.reajuste/100,tx=p.imposto/100,v=p.valoriz/100;
+    const V=Math.max(0,p.imovelV),comp=Math.max(0,V-liberado),rest=n-m,al=p.aluguel/100,rj=p.reajuste/100,tx=0,v=p.valoriz/100;
     let bruto=0,fvAlug=0;const rentM=[];for(let j=1;j<=rest;j++){const a=V*al*Math.pow(1+rj,Math.floor((j-1)/12));bruto+=a;rentM.push(a*(1-tx));fvAlug+=a*(1-tx)*Math.pow(1+ym,rest-j);}
     const imp=bruto*tx,liq=bruto-imp,parcelasTot=aporte+somaPos,extras=lanceProp+comp,bolso=parcelasTot+extras-liq;
     const patr=V*Math.pow(1+v,rest/12),bolsoPct=patr>0?bolso/patr:0;
     // séries mensais cenário 2
     const s2={bolso:[0],imovel:[null],apl:[0]};let cb=0,fa=0;
-    for(let k=1;k<=n;k++){let out=k<=m?pre[k-1]:pos[k-m-1];let inR=k>m?rentM[k-m-1]:0;if(k===m)out+=extras;
+    for(let k=1;k<=n;k++){let out=k<=m?pre[k-1]:(pos[k-m-1]||0);let inR=k>m?rentM[k-m-1]:0;if(k===m)out+=extras;
       cb+=out-inR;fa=fa*(1+ym)+out;s2.bolso.push(cb);s2.apl.push(fa);s2.imovel.push(k>=m?V*Math.pow(1+v,(k-m)/12):null);}
     const wealthA=patr+fvAlug,fvB=fa;
     const fl2=[0];pre.forEach(x=>fl2.push(-x));fl2[m]+=liberado-lanceProp;pos.forEach(x=>fl2.push(-x));const custo=irr(fl2);
     const out={C,T,n,m,pre,pos,lanceEmb,lanceProp,liberado,aporteTot,venda,lucro,lucroPct,tir,s1,fvApl:fv,aplPct,ym,
-      V,comp,rest,bruto,imp,liq,parcelasTot,extras,bolso,patr,bolsoPct,s2,wealthA,fvB,custo,credNom:C*fm,aporte};
+      V,comp,rest,bruto,imp,liq,parcelasTot,extras,bolso,patr,bolsoPct,s2,wealthA,fvB,custo,credNom,aporte,nEnd,baseLance:credNom*(1+t),nReaj:i>0&&m>=k1?Math.floor((m-k1)/12)+1:0,propCap:LpV>lanceProp+0.005};
     if(!over) last=out;
     return out;
   }
 
   // Cenário 3: crédito liberado aplicado a 100% do CDI até o fim do plano; parcelas pagas normalmente
   function cdiCalc(d){
-    const cm=Math.pow(1+state.cdi/100,1/12)-1, ir=Math.min(1,Math.max(0,state.ir/100)), meses=d.n-d.m;
+    const cm=Math.pow(1+state.cdi/100,1/12)-1, ir=0, meses=d.n-d.m;
     const net=v=>d.liberado+(v-d.liberado)*(1-ir);
     const apl=[];for(let k=0;k<=d.n;k++)apl.push(k<d.m?null:net(d.liberado*Math.pow(1+cm,k-d.m)));
     const bruto=d.liberado*Math.pow(1+cm,meses), imp=(bruto-d.liberado)*ir, fim=bruto-imp;
     const pago=d.parcelasTot+d.lanceProp;
-    const cum=[0];let c=0;for(let k=1;k<=d.n;k++){c+=k<=d.m?d.pre[k-1]:d.pos[k-d.m-1];if(k===d.m)c+=d.lanceProp;cum.push(c);}
+    const cum=[0];let c=0;for(let k=1;k<=d.n;k++){c+=k<=d.m?d.pre[k-1]:(d.pos[k-d.m-1]||0);if(k===d.m)c+=d.lanceProp;cum.push(c);}
     return {cm,ir,meses,apl,bruto,imp,fim,pago,cum,saldo:fim-pago};
   }
 
@@ -449,7 +573,8 @@ html.embed .disclaimer{padding-bottom:18px}
 
   // ---- Gráfico ----
   function chart(series,opts){
-    const W=640,H=260,L=56,R=16,Tp=18,B=28,svg=$("chart");
+    const svg=$("chart"),cw=Math.round(svg.getBoundingClientRect().width)||640,W=Math.max(280,cw),small=W<520,H=small?230:260,L=small?44:56,R=small?10:16,Tp=18,B=28;
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     const N=opts.n;let max=0;series.forEach(s=>s.data.forEach(v=>{if(v!=null&&v>max)max=v;}));(opts.extra||[]).forEach(v=>{if(v>max)max=v;});
     max=niceMax(max*1.08);
     const x=i=>L+(W-L-R)*i/N,y=v=>Tp+(H-Tp-B)*(1-v/max);
@@ -484,8 +609,18 @@ html.embed .disclaimer{padding-bottom:18px}
     $("b2l").textContent=l2;$("b2v").textContent=v2;$("b2").style.width=Math.max(0,p2/mx*100)+"%";}
 
   function update(){
-    try{localStorage.setItem("arvia-calc2",JSON.stringify(state));}catch(e){}
+    try{localStorage.setItem("arvia-calc4",JSON.stringify(state));}catch(e){}
     const d=compute();
+    if(d.lanceEmb+d.lanceProp<=0){$("note-abate").textContent="Sem lance, não há saldo a abater.";}
+    else{const o=compute({abate:state.abate==="prazo"?"parcela":"prazo"}),pz=state.abate==="prazo"?d:o,pc=state.abate==="prazo"?o:d;
+      $("note-abate").innerHTML=state.abate==="prazo"
+        ?`Lance de <b>${brl0(d.lanceEmb+d.lanceProp)}</b> abate o saldo: o plano termina na <b>${d.nEnd}ª parcela</b> (${d.n-d.nEnd} a menos), com parcela de ${brl(d.pos[0]||0)}. Reduzindo parcela, ela seria ${brl(pc.pos[0]||0)} até a 220ª.`.replace("220ª",d.n+"ª")
+        :`Lance de <b>${brl0(d.lanceEmb+d.lanceProp)}</b> abate o saldo: a parcela cai para <b>${brl(d.pos[0]||0)}</b> e o prazo fica em ${d.n} meses. Reduzindo prazo, o plano terminaria na ${pz.nEnd}ª parcela.`;}
+    const bl=d.baseLance, pc=v=>(bl>0?v/bl*100:0).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";
+    $("note-embutido").innerHTML=d.lanceEmb>0?`Lance de <b>${brl(d.lanceEmb)}</b>: 20% de ${brl0(bl)}, que é o crédito atualizado de ${brl0(d.credNom)} + taxa de ${(state.taxa).toLocaleString("pt-BR")}%.${d.nReaj>0?` O crédito de ${brl0(d.C)} recebeu ${d.nReaj} reajuste${d.nReaj>1?"s":""} de ${state.indice.toLocaleString("pt-BR")}% até o mês ${d.m}.`:` Contemplado antes do 1º reajuste: crédito sem correção.`} Sai do próprio crédito: libera ${brl0(d.liberado)}.`:"Sem lance embutido: o crédito sai inteiro.";
+    $("note-proprioV").innerHTML=d.lanceProp>0?`Equivale a <b>${pc(d.lanceProp)}</b> do plano. Lance total: <b>${pc(d.lanceEmb+d.lanceProp)}</b> (${brl(d.lanceEmb+d.lanceProp)})${d.propCap?". Limitado ao saldo devedor":""}.`
+      :`Sem lance do bolso. Lance total: <b>${pc(d.lanceEmb)}</b>${d.lanceEmb>0?" (só o embutido)":""}.`;
+    $("note-parcela").innerHTML=state.parcela===100?`Parcela inicial <b>${brl(d.pre[0])}</b>`:`Parcela inicial de ${brl(compute({parcela:100}).pre[0])} por <b>${brl(d.pre[0])}</b>`;
     const resNum=$("res-num");
     if(scen==="venda"){
       $("res-label").textContent="Lucro na venda da carta";
@@ -509,16 +644,16 @@ html.embed .disclaimer{padding-bottom:18px}
       $("delta").innerHTML=`Com o mesmo dinheiro, nas mesmas datas, o consórcio entrega <b>${brl0(d.venda-d.fvApl)}</b> a mais que a aplicação.`;
       rows([["Valor total do plano (crédito + taxas)",brl(d.T)],["Parcela inicial",brl(d.pre[0])],["Parcela no mês da contemplação",brl(d.pre[d.pre.length-1])],
             ["Lance embutido",brl(d.lanceEmb)],["Lance com recursos próprios",brl(d.lanceProp)],["Crédito liberado",brl(d.liberado)],
-            ["Parcela após a contemplação",brl(d.pos[0]||0)],["Total aportado até contemplar",brl(d.aporteTot),"tot"],
+            ["Parcela após a contemplação",brl(d.pos[0]||0)],["Prazo após o lance",d.nEnd+" meses"],["Total aportado até contemplar",brl(d.aporteTot),"tot"],
             ["Valor de venda da carta",brl(d.venda)],["Aplicação no mesmo período",brl(d.fvApl)],["Lucro líquido na venda",brl(d.lucro),"tot"]],
            "A aplicação recebe as mesmas parcelas nos mesmos meses, com juros compostos. Valores brutos, antes de impostos.");
       $("mb-k").textContent="Lucro na venda"; $("mb-v").textContent=brl0(d.lucro);
     } else if(scen==="imovel"){
       $("res-label").textContent="Patrimônio no fim do plano";
       tween(resNum,d.patr,money0);
-      $("res-text").innerHTML=`Do seu bolso saem <b>${brl0(d.bolso)}</b> em ${d.n} meses. O aluguel cobre <b>${brl0(d.liq)}</b> e o imóvel pode valer <b>${brl0(d.patr)}</b> no fim do plano.`;
+      $("res-text").innerHTML=`Do seu bolso saem <b>${brl0(d.bolso)}</b> em ${d.n} meses. O aluguel recebido cobre <b>${brl0(d.liq)}</b> e o imóvel pode valer <b>${brl0(d.patr)}</b> no fim do plano.`;
       d.bolsoPct<=0.35?setBadge("good",`Bolso = ${pct(d.bolsoPct,0)} do patrimônio · Excelente`):(d.bolsoPct<=0.6?setBadge("warn",`Bolso = ${pct(d.bolsoPct,0)} do patrimônio · Bom`):setBadge("bad",`Bolso = ${pct(d.bolsoPct,0)} do patrimônio · Atenção`));
-      kpis([["Aluguel líquido",brl0(d.liq),`${d.rest} meses de renda`],["Dinheiro do bolso",brl0(d.bolso),"Pago menos aluguel"],
+      kpis([["Aluguel recebido",brl0(d.liq),`${d.rest} meses de renda`],["Dinheiro do bolso",brl0(d.bolso),"Pago menos aluguel"],
             ["Aluguel inicial",brl(d.V*state.aluguel/100),"por mês"],["Custo da carta",isNaN(d.custo)?"n/d":pct(d.custo)+" a.m.",isNaN(d.custo)?"":pct(Math.pow(1+d.custo,12)-1,1)+" a.a. com correção"]]);
       const al=$("alert");
       if(d.comp>0){al.hidden=false;al.innerHTML=`<span><b>Complemento necessário.</b> O imóvel custa ${brl0(d.V)} e o crédito liberado é ${brl0(d.liberado)}. A diferença de ${brl0(d.comp)} já está somada ao dinheiro do bolso.</span>`;}
@@ -529,12 +664,12 @@ html.embed .disclaimer{padding-bottom:18px}
              {id:"p",name:`Aplicar a ${state.rend}% a.a.`,data:d.s2.apl,color:"#F5F1E8",dash:"5 5",w:1.6}],
             {n:d.n,marks:[{i:d.m,vline:"Contemplação"}]});
       $("cmp-title").textContent="Riqueza no fim do plano";
-      bars("Consórcio: imóvel + aluguel líquido aplicado",brl0(d.wealthA),d.wealthA,`Aplicar o mesmo dinheiro a ${state.rend}% a.a.`,brl0(d.fvB),d.fvB);
+      bars("Consórcio: imóvel + aluguel aplicado",brl0(d.wealthA),d.wealthA,`Aplicar o mesmo dinheiro a ${state.rend}% a.a.`,brl0(d.fvB),d.fvB);
       const diff=d.wealthA-d.fvB;
       $("delta").innerHTML=diff>=0?`O caminho do imóvel termina com <b>${brl0(diff)}</b> a mais que aplicar o mesmo dinheiro.`:`Com estes parâmetros, aplicar rende <b>${brl0(-diff)}</b> a mais. Ajuste aluguel, valorização ou lance.`;
       rows([["Crédito liberado",brl(d.liberado)],["Valor do imóvel",brl(d.V)],["Complemento na compra",brl(d.comp)],["Lance com recursos próprios",brl(d.lanceProp)],
-            ["Parcelas pagas no plano todo",brl(d.parcelasTot)],["Aluguel bruto acumulado",brl(d.bruto)],["Imposto sobre o aluguel",brl(-d.imp),"","neg"],
-            ["Aluguel líquido",brl(d.liq)],["Dinheiro do bolso",brl(d.bolso),"tot"],["Patrimônio no fim do plano",brl(d.patr),"tot"],
+            ["Parcelas pagas no plano todo",brl(d.parcelasTot)],["Última parcela paga",d.nEnd+"ª de "+d.n],["Aluguel recebido no período",brl(d.liq)],
+            ["Dinheiro do bolso",brl(d.bolso),"tot"],["Patrimônio no fim do plano",brl(d.patr),"tot"],
             ["Custo efetivo da carta",isNaN(d.custo)?"n/d":pct(d.custo)+" a.m."]],
            "O custo efetivo segue a lógica da TIR da Ademicon: compara o crédito recebido com todas as parcelas. O lance embutido aumenta esse custo porque reduz o crédito.");
       $("mb-k").textContent="Patrimônio final"; $("mb-v").textContent=brl0(d.patr);
@@ -544,27 +679,27 @@ html.embed .disclaimer{padding-bottom:18px}
   }
 
   function renderCdi(d){
-    const c=cdiCalc(d), red=state.reduzida>0;
-    const full=red?compute({reduzida:0}):d, cf=red?cdiCalc(full):c;
+    const c=cdiCalc(d), red=state.parcela<100;
+    const full=red?compute({parcela:100}):d, cf=red?cdiCalc(full):c;
     const cdiTxt=state.cdi.toLocaleString("pt-BR")+"% a.a.";
     $("res-label").textContent="Crédito aplicado no fim do plano";
     tween($("res-num"),c.fim,money0);
-    $("res-text").innerHTML=`Contemplado no ${d.m}º mês, o crédito liberado de <b>${brl0(d.liberado)}</b> fica aplicado a 100% do CDI (${cdiTxt}) por ${c.meses} meses e chega a <b>${brl0(c.fim)}</b>${c.ir>0?" líquido de IR":""}. As parcelas seguem normalmente: no plano todo saem <b>${brl0(c.pago)}</b> do bolso.`;
+    $("res-text").innerHTML=`Contemplado no ${d.m}º mês, o crédito liberado de <b>${brl0(d.liberado)}</b> fica aplicado a 100% do CDI (${cdiTxt}) por ${c.meses} meses e chega a <b>${brl0(c.fim)}</b>${c.ir>0?" líquido de IR":""}. As parcelas seguem normalmente: no plano todo saem <b>${brl0(c.pago)}</b> do bolso${d.nEnd<d.n?`, e com o lance abatendo prazo você quita na ${d.nEnd}ª parcela`:""}.`;
     const mult=c.pago>0?c.fim/c.pago:0, mtx=`Cada R$ 1 pago vira ${brl(mult)}`;
     mult>=1.5?setBadge("good",mtx):(mult>=1?setBadge("warn",mtx):setBadge("bad",mtx+" · Ajuste os parâmetros"));
     kpis([["Crédito liberado",brl0(d.liberado),d.lanceEmb>0?`Após lance embutido de ${brl0(d.lanceEmb)}`:"Sem lance embutido"],
-          ["Rendimento",brl0(c.fim-d.liberado),`${c.meses} meses${c.ir>0?", líquido de IR":", bruto"}`],
+          ["Rendimento",brl0(c.fim-d.liberado),`${c.meses} meses aplicado`],
           ["Total pago",brl0(c.pago),d.lanceProp>0?"Parcelas + lance próprio":"Parcelas do plano todo"],
           ["Aplicação − pago",brl0(c.saldo),"No fim do plano"]]);
     $("alert").hidden=true;
     $("chart-title").textContent="Crédito aplicado vs total pago";
     const series=[{id:"c",name:"Crédito aplicado no CDI",data:c.apl,color:"#E1C16A",area:true,w:2.4,end:true},
-                  {id:"o",name:red?`Total pago (reduzida ${state.reduzida}%)`:"Total pago",data:c.cum,color:"#B8A69E",w:2,end:true}];
+                  {id:"o",name:red?`Total pago (parcela ${state.parcela}%)`:"Total pago",data:c.cum,color:"#B8A69E",w:2,end:true}];
     if(red) series.push({id:"f",name:"Total pago (parcela cheia)",data:cf.cum,color:"#F5F1E8",dash:"5 5",w:1.6});
     chart(series,{n:d.n,marks:[{i:d.m,vline:"Contemplação"}]});
     if(red){
       $("cmp-title").textContent="Parcela reduzida ou cheia";
-      bars(`Com parcela reduzida: aplicação − pago`,brl0(c.saldo),c.saldo,"Com parcela cheia: aplicação − pago",brl0(cf.saldo),cf.saldo);
+      bars(`Com parcela ${state.parcela}%: aplicação − pago`,brl0(c.saldo),c.saldo,"Com parcela cheia: aplicação − pago",brl0(cf.saldo),cf.saldo);
       const econ=full.aporte-d.aporte, extra=c.pago-cf.pago;
       $("delta").innerHTML=`Com a parcela reduzida saem <b>${brl0(econ)}</b> a menos até a contemplação e <b>${brl0(extra)}</b> a mais no plano todo, porque a diferença é diluída e corrigida depois. O crédito aplicado é o mesmo nos dois casos.`;
     } else {
@@ -574,14 +709,16 @@ html.embed .disclaimer{padding-bottom:18px}
     }
     rows([["Crédito atualizado na contemplação",brl(d.credNom)],["Lance embutido",brl(d.lanceEmb)],["Lance com recursos próprios",brl(d.lanceProp)],
           ["Crédito liberado e aplicado",brl(d.liberado)],["Meses aplicado",c.meses+" meses"],["CDI mensal equivalente",pct(c.cm,3)+" a.m."],
-          ["Aplicação bruta no fim",brl(c.bruto)],["IR sobre o rendimento",brl(-c.imp),"","neg"],["Aplicação no fim do plano",brl(c.fim),"tot"],
-          ["Parcela inicial",brl(d.pre[0])],["Parcela após a contemplação",brl(d.pos[0]||0)],["Total pago no plano",brl(c.pago),"tot"],
+          ["Aplicação no fim do plano",brl(c.fim),"tot"],
+          ["Parcela inicial",brl(d.pre[0])],["Parcela após a contemplação",brl(d.pos[0]||0)],["Última parcela paga",d.nEnd+"ª de "+d.n],["Total pago no plano",brl(c.pago),"tot"],
           ["Aplicação menos total pago",brl(c.saldo),"tot"]],
          "O crédito liberado é aplicado no mês da contemplação e rende juros compostos mensais até a última parcela. As parcelas continuam sendo pagas e não são abatidas pelo rendimento. O CDI cheio pressupõe o crédito liberado e aplicado por você; parado na administradora, ele rende pela aplicação do grupo.");
     $("mb-k").textContent="Aplicação final"; $("mb-v").textContent=brl0(c.fim);
   }
 
   $("reset").addEventListener("click",()=>{keys.forEach(k=>{state[k]=F[k].ex;sync(k);});update();});
+  // esconde a barra de resultado quando o próprio resultado já está na tela
+  if("IntersectionObserver" in window){new IntersectionObserver(es=>{es.forEach(e=>$("mbar").classList.toggle("off",e.isIntersecting));},{threshold:0.3}).observe(document.querySelector(".hero-res"));}
   $("mb-go").addEventListener("click",()=>$("stage").scrollIntoView({behavior:rm?"auto":"smooth",block:"start"}));
   setScen(scen);
 })();
